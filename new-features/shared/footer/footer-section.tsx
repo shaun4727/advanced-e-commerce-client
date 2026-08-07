@@ -74,10 +74,10 @@ const socialLinks = [
 ];
 
 const paymentMethods = [
-    { name: 'Visa', logo: '/placeholder.svg?height=30&width=50' },
-    { name: 'Mastercard', logo: '/placeholder.svg?height=30&width=50' },
-    { name: 'PayPal', logo: '/placeholder.svg?height=30&width=50' },
-    { name: 'American Express', logo: '/placeholder.svg?height=30&width=50' },
+    { name: 'Visa', logo: 'Visa' },
+    { name: 'Mastercard', logo: 'Mast' },
+    { name: 'PayPal', logo: 'PayP' },
+    { name: 'Amex', logo: 'Amex' },
 ];
 
 export default function FooterSection() {
@@ -101,62 +101,51 @@ export default function FooterSection() {
 
         mm.add(
             {
-                // Define your breakpoints
                 isDesktop: '(min-width: 768px)',
                 isMobile: '(max-width: 767px)',
             },
             (context) => {
-                const { isDesktop, isMobile } = context.conditions || {};
+                const { isDesktop } = context.conditions || {};
 
-                // Common Header Animation (Works on both, but we can tweak values)
                 const tl = gsap.timeline({
                     scrollTrigger: {
                         trigger: footerSectionRef.current,
-                        // Desktop starts at 10%, Mobile triggers earlier at 85% down the screen
-                        start: isDesktop ? 'top bottom-=50' : 'top 75%',
+                        start: isDesktop ? 'top bottom-=10' : 'top 75%',
                         once: true,
                     },
                 });
 
-                // 1. Reveal the Main Footer sections first
                 tl.from('.footer-section', {
                     y: 50,
                     opacity: 0,
                     duration: 0.8,
                     stagger: 0.2,
-                    delay: 0.4,
+                    delay: 0.2,
                     ease: 'power3.out',
                 });
             },
         );
-        /* GSAP Position Parameters Cheat Sheet:
-        --------------------------------------
-        '<'  : Start at the SAME TIME as the PREVIOUS animation starts.
-        '>'  : Start at the EXACT MOMENT the PREVIOUS animation ends (Default).
-        '+=' : Start with a GAP after the previous animation ends (e.g., '+=0.5').
-        '-=' : Start BEFORE the previous animation ends (Overlap) (e.g., '-=0.2').
-        '<'0.5 : Start 0.5s AFTER the PREVIOUS animation started.
-        */
-        return () => mm.revert(); // Clean up everything!
+        return () => mm.revert();
     }, []);
 
     return (
-        <footer className=" text-gray-300" ref={footerSectionRef}>
-            {/* Newsletter Section */}
-
+        <footer
+            className="w-full bg-gray-900 text-gray-300"
+            ref={footerSectionRef}
+        >
             {/* Main Footer Content */}
-            <div className="bg-gray-900 mx-auto md:px-16 py-12 footer-section">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                    {/* Contact Us */}
-                    <div className="space-y-6">
-                        <h4 className="text-lg font-semibold text-white uppercase tracking-wide">
+            <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12 footer-section">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12">
+                    {/* Contact Us - Takes up more space on desktop */}
+                    <div className="lg:col-span-4 space-y-6">
+                        <h4 className="text-lg font-bold text-white uppercase tracking-wider">
                             {footerSections.contactUs.title}
                         </h4>
                         <div className="space-y-4">
                             {/* Address */}
                             <div className="flex items-start space-x-3">
-                                <MapPin className="h-5 w-5 text-blue-400 mt-1 flex-shrink-0" />
-                                <div className="text-sm leading-relaxed">
+                                <MapPin className="h-5 w-5 text-[#D2F34C] mt-0.5 flex-shrink-0" />
+                                <div className="text-sm leading-relaxed text-gray-400">
                                     <p>
                                         {
                                             footerSections.contactUs.content
@@ -174,14 +163,14 @@ export default function FooterSection() {
 
                             {/* Phone Numbers */}
                             <div className="flex items-start space-x-3">
-                                <Phone className="h-5 w-5 text-blue-400 mt-1 flex-shrink-0" />
-                                <div className="text-sm space-y-1">
+                                <Phone className="h-5 w-5 text-[#D2F34C] mt-0.5 flex-shrink-0" />
+                                <div className="text-sm space-y-1 text-gray-400">
                                     {footerSections.contactUs.content.phones.map(
                                         (phone, index) => (
                                             <p key={index}>
                                                 <Link
                                                     href={`tel:${phone}`}
-                                                    className="hover:text-blue-400 transition-colors"
+                                                    className="hover:text-white transition-colors"
                                                 >
                                                     {phone}
                                                 </Link>
@@ -193,20 +182,20 @@ export default function FooterSection() {
 
                             {/* Email */}
                             <div className="flex items-center space-x-3">
-                                <Mail className="h-5 w-5 text-blue-400 flex-shrink-0" />
+                                <Mail className="h-5 w-5 text-[#D2F34C] flex-shrink-0" />
                                 <Link
                                     href={`mailto:${footerSections.contactUs.content.email}`}
-                                    className="text-sm hover:text-blue-400 transition-colors"
+                                    className="text-sm text-gray-400 hover:text-white transition-colors"
                                 >
                                     {footerSections.contactUs.content.email}
                                 </Link>
                             </div>
 
                             {/* Contact Us Button */}
-                            <div className="pt-2">
+                            <div className="pt-4">
                                 <Button
                                     variant="outline"
-                                    className="border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-white transition-colors"
+                                    className="border-[#D2F34C] text-[#D2F34C] hover:bg-[#D2F34C] hover:text-black font-semibold rounded-full px-6 transition-all"
                                 >
                                     Contact us
                                 </Button>
@@ -215,8 +204,8 @@ export default function FooterSection() {
                     </div>
 
                     {/* Customer Service */}
-                    <div className="space-y-6">
-                        <h4 className="text-lg font-semibold text-white uppercase tracking-wide">
+                    <div className="lg:col-span-3 space-y-6">
+                        <h4 className="text-sm font-bold text-white uppercase tracking-wider">
                             {footerSections.customerService.title}
                         </h4>
                         <ul className="space-y-3">
@@ -225,7 +214,7 @@ export default function FooterSection() {
                                     <li key={index}>
                                         <Link
                                             href={link.href}
-                                            className="text-sm hover:text-blue-400 transition-colors duration-200 block py-1"
+                                            className="text-sm text-gray-400 hover:text-white hover:pl-1 transition-all duration-200 block"
                                         >
                                             {link.name}
                                         </Link>
@@ -236,8 +225,8 @@ export default function FooterSection() {
                     </div>
 
                     {/* Corporation */}
-                    <div className="space-y-6">
-                        <h4 className="text-lg font-semibold text-white uppercase tracking-wide">
+                    <div className="lg:col-span-2 space-y-6">
+                        <h4 className="text-sm font-bold text-white uppercase tracking-wider">
                             {footerSections.corporation.title}
                         </h4>
                         <ul className="space-y-3">
@@ -246,7 +235,7 @@ export default function FooterSection() {
                                     <li key={index}>
                                         <Link
                                             href={link.href}
-                                            className="text-sm hover:text-blue-400 transition-colors duration-200 block py-1"
+                                            className="text-sm text-gray-400 hover:text-white hover:pl-1 transition-all duration-200 block"
                                         >
                                             {link.name}
                                         </Link>
@@ -257,8 +246,8 @@ export default function FooterSection() {
                     </div>
 
                     {/* Why Choose Us */}
-                    <div className="space-y-6">
-                        <h4 className="text-lg font-semibold text-white uppercase tracking-wide">
+                    <div className="lg:col-span-3 space-y-6">
+                        <h4 className="text-sm font-bold text-white uppercase tracking-wider">
                             {footerSections.whyChooseUs.title}
                         </h4>
                         <ul className="space-y-3">
@@ -267,7 +256,7 @@ export default function FooterSection() {
                                     <li key={index}>
                                         <Link
                                             href={link.href}
-                                            className="text-sm hover:text-blue-400 transition-colors duration-200 block py-1"
+                                            className="text-sm text-gray-400 hover:text-white hover:pl-1 transition-all duration-200 block"
                                         >
                                             {link.name}
                                         </Link>
@@ -279,26 +268,29 @@ export default function FooterSection() {
                 </div>
             </div>
 
-            <Separator className="bg-gray-700 footer-section" />
+            <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 footer-section">
+                <Separator className="bg-gray-800" />
+            </div>
 
             {/* Bottom Footer */}
-            <div className="bg-gray-900 md:px-16 mx-auto px-4 py-8 footer-section">
-                <div className="flex flex-col lg:flex-row items-center justify-between space-y-6 lg:space-y-0">
+            <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 footer-section">
+                <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
                     {/* Social Media Links */}
                     <div className="flex items-center space-x-4">
-                        <span className="text-sm font-medium text-white">
+                        <span className="text-sm font-medium text-gray-400">
                             Follow Us:
                         </span>
-                        <div className="flex space-x-3">
+                        <div className="flex space-x-2">
                             {socialLinks.map((social) => {
                                 const IconComponent = social.icon;
                                 return (
                                     <Link
                                         key={social.name}
                                         href={social.href}
-                                        className="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors duration-200"
+                                        className="w-9 h-9 bg-gray-800 rounded-full flex items-center justify-center text-gray-400 hover:bg-[#D2F34C] hover:text-black transition-all duration-200"
                                         target="_blank"
                                         rel="noopener noreferrer"
+                                        aria-label={social.name}
                                     >
                                         <IconComponent className="h-4 w-4" />
                                     </Link>
@@ -309,47 +301,41 @@ export default function FooterSection() {
 
                     {/* Payment Methods */}
                     <div className="flex items-center space-x-4">
-                        <span className="text-sm font-medium text-white">
+                        <span className="text-sm font-medium text-gray-400">
                             We Accept:
                         </span>
                         <div className="flex space-x-2">
                             {paymentMethods.map((method) => (
                                 <div
                                     key={method.name}
-                                    className="w-12 h-8 bg-white rounded flex items-center justify-center p-1"
+                                    className="h-8 px-2 bg-white rounded flex items-center justify-center"
                                 >
-                                    <span className="text-xs text-gray-600 font-medium">
-                                        {method.name.slice(0, 4)}
+                                    <span className="text-[10px] text-gray-800 font-bold uppercase">
+                                        {method.logo}
                                     </span>
                                 </div>
                             ))}
                         </div>
                     </div>
 
-                    {/* Copyright */}
-                    <div className="text-center lg:text-right">
+                    {/* Copyright & Legal */}
+                    <div className="text-center lg:text-right flex flex-col sm:flex-row lg:flex-col items-center sm:items-start lg:items-end gap-2">
                         <p className="text-sm text-gray-400">
-                            © {new Date().getFullYear()} Flipmart. All rights
+                            © {new Date().getFullYear()} EMART. All rights
                             reserved.
                         </p>
-                        <div className="flex flex-wrap justify-center lg:justify-end space-x-4 mt-2">
+                        <div className="flex flex-wrap justify-center space-x-4">
                             <Link
                                 href="/privacy"
-                                className="text-xs text-gray-400 hover:text-blue-400 transition-colors"
+                                className="text-xs text-gray-500 hover:text-white transition-colors"
                             >
                                 Privacy Policy
                             </Link>
                             <Link
                                 href="/terms"
-                                className="text-xs text-gray-400 hover:text-blue-400 transition-colors"
+                                className="text-xs text-gray-500 hover:text-white transition-colors"
                             >
                                 Terms of Service
-                            </Link>
-                            <Link
-                                href="/cookies"
-                                className="text-xs text-gray-400 hover:text-blue-400 transition-colors"
-                            >
-                                Cookie Policy
                             </Link>
                         </div>
                     </div>

@@ -183,17 +183,15 @@ export default function ProductFilterSection({
         const parameters = Object.entries(
             Object.fromEntries(searchParams.entries()),
         );
+
+        // ✅ FIX: 'category' has been removed from this exclusion array
         const filtered = parameters.filter(
             ([key]) =>
-                ![
-                    'minPrice',
-                    'maxPrice',
-                    'brands',
-                    'rating',
-                    'page',
-                    'category',
-                ].includes(key),
+                !['minPrice', 'maxPrice', 'brands', 'rating', 'page'].includes(
+                    key,
+                ),
         );
+
         const string: string[] = [];
         filtered.forEach(([key, value]) => string.push(`${key}=${value}`));
 
@@ -214,6 +212,7 @@ export default function ProductFilterSection({
             } else if (selectedPrice === 'Over $150') minPrice = 150;
             string.push(`minPrice=${minPrice}&maxPrice=${maxPrice}`);
         }
+
         setRestQuery(string.join('&'));
         router.push(`/products?${string.join('&')}`);
     };

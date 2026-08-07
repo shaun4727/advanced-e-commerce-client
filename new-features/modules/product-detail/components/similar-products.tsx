@@ -1,4 +1,3 @@
-import { ProductSlider } from '@/components/ui/core/custom-slider';
 import { Separator } from '@/components/ui/separator';
 import { IProduct } from '@/types';
 
@@ -11,7 +10,7 @@ export const SimilarProducts = ({ products }: { products: IProduct[] }) => {
                 </h1>
                 <Separator />
             </div>
-            <ProductSlider products={products} />
+            {/* <ProductSlider products={products} /> */}
         </div>
     );
 };

@@ -21,7 +21,6 @@ import {
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { ProductGallery } from './components/product-gallery';
-import { SimilarProducts } from './components/similar-products';
 import { StarRating } from './components/star-rating';
 
 export default function ProductDetailFeature({
@@ -390,7 +389,7 @@ export default function ProductDetailFeature({
                 </div>
 
                 {/* Similar Products */}
-                <SimilarProducts products={similarProducts} />
+                {/* <SimilarProducts products={similarProducts} /> */}
             </div>
         </div>
     );

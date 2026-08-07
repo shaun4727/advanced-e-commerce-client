@@ -87,7 +87,7 @@ export function PromoCards() {
         <section
             ref={sectionRef}
             // min-h-screen ensures it takes full height, flex centers it vertically
-            className="w-full flex items-center justify-center p-4 md:p-4 bg-background overflow-hidden"
+            className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16"
         >
             <div className="w-full  mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6">
                 {promoData.map((promo) => (
@@ -95,7 +95,7 @@ export function PromoCards() {
                         key={promo.id}
                         // `rounded-none` forces the boxy shape as requested
                         className={cn(
-                            'boxy-promo-card relative flex flex-col justify-center overflow-hidden p-8 h-[280px] md:h-[320px] rounded-none border border-black/5 shadow-sm',
+                            'boxy-promo-card relative flex flex-col justify-center overflow-hidden p-8 h-[280px] md:h-[320px] border border-black/5 shadow-sm rounded-4xl',
                             promo.bgColor,
                         )}
                     >
@@ -128,7 +128,7 @@ export function PromoCards() {
                             <Button
                                 onClick={navigateToFilter}
                                 className={cn(
-                                    'rounded-none font-bold tracking-wider px-6 uppercase flex items-center gap-2 group',
+                                    ' font-bold tracking-wider px-6 uppercase flex items-center gap-2 group',
                                     promo.btnColor,
                                 )}
                             >

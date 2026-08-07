@@ -1,4 +1,3 @@
-import { ProductSlider } from '@/components/ui/core/custom-slider';
 import { getFlashSaleProductsApi } from '@/services/ProductServices';
 import { Zap } from 'lucide-react';
 import { CountdownTimer } from './components/count-down-timer';
@@ -22,7 +21,7 @@ export const FlashSale = async () => {
                     <CountdownTimer />
                 </div>
             </div>
-            <ProductSlider products={flashSaleProducts} />
+            {/* <ProductSlider products={flashSaleProducts} /> */}
         </div>
     );
 };
